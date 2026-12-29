@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K0t1x Firmware · ESP32 CYD</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:radial-gradient(ellipse at 75% 31%,#301854,transparent 39%),#09090e;color:#faf8ff;font:16px/1.55 system-ui}
+header,main,footer,aside{display:flex;align-items:center;justify-content:space-between;gap:24px}header,footer{padding:24px 0;font:14px monospace}header,main,details{border-bottom:1px solid #ffffff22}
+a{color:inherit;text-decoration:none}a:hover,small,span{color:#bc96ff}strong{font: bold 22px monospace}main{padding:90px 0}article,figure{width:47%;margin:0}small,figcaption,footer{font:13px/1.6 monospace;letter-spacing:1px}
+h1{font:bold clamp(64px,9vw,115px)/1 Arial;letter-spacing:-.08em;margin:20px 0}h2{font-size:32px;letter-spacing:-1px;margin:12px 0}p,figcaption,footer{color:#b9b5c8}article p{max-width:415px;font-size:19px}
+.btn,button{display:inline-block;background:#ad80ff;color:#130a21;border:0;border-radius:12px;font:bold 16px system-ui;padding:15px 24px;cursor:pointer}.btn{margin-top:16px}.btn:hover,button:hover{background:#d7baff;color:#170936}
+figure{text-align:center;background:radial-gradient(#a97cff42 1px,transparent 1px) center/16px 16px;padding:24px 0}
+section{position:relative;width:90%;margin:auto;padding:7% 9%;background:linear-gradient(140deg,#554868,#211c2c 60%,#423753);border:1px solid #9580b8;border-radius:20px;box-shadow:0 9px #15111e,0 10px #564573,0 30px 60px #06010ddd;transform:rotate(-4deg)}
+section:before,section:after{content:"";position:absolute;inset:5% auto 5% 3%;width:10px;background:radial-gradient(circle,#111 35%,#999 45%,transparent 68%) top/10px 10px no-repeat,radial-gradient(circle,#111 35%,#999 45%,transparent 68%) bottom/10px 10px no-repeat}section:after{left:auto;right:3%}
+.screen{background:#08070f;aspect-ratio:4/3;border-radius:7px;box-shadow:0 0 0 8px #111018;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:6px;padding:3%}
+aside{grid-column:span 2;font:bold 14px monospace}.screen button{padding:4px;color:white;background:#1a1529;border:1px solid #392952;font-size:clamp(11px,1.3vw,16px)}.screen button:hover,.screen [aria-pressed=true]{background:#41256a;border-color:#bf97ff}svg{display:block;width:30px;margin:0 auto 5px;fill:none;stroke:#c497ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}figcaption{margin-top:44px;background:#100e18}#info{min-height:50px;margin:8px auto 0;font-size:15px}
+address{font-style:normal;padding:48px 0;max-width:800px}summary{cursor:pointer;padding:18px 0}footer{border-top:1px solid #ffffff22}
+@media(max-width:780px){main{flex-direction:column;padding:45px 0}article,figure{width:100%;max-width:490px}header,footer{font-size:11px}svg{width:22px}section{width:96%}h2{font-size:26px}}
+</style>
+<header><strong><span>◈</span> K0t1x</strong><a href="#install">Установка ↓</a></header>
+<main><article><small>● В РАЗРАБОТКЕ</small><h1>K0t1x<span>.</span></h1>
+<h2>Прошивка для ESP32 CYD</h2><p>AI-ассистент, чат по Wi-Fi и инженерный калькулятор на сенсорном экране 2,8″.</p>
+<a class="btn" href="#install">Перейти к установке ↓</a></article>
+<figure><section><div class="screen"><aside>K0t1x <span>•••</span></aside></div></section>
+<figcaption>МАКЕТ МЕНЮ · 320 × 240</figcaption><p id="info" aria-live="polite">Нажмите на приложение, чтобы узнать о планах.</p></figure></main>
+<address id="install"><small>USB / ESP32-2432S028</small><h2>Установка через браузер</h2>
+<p id="status">Первая сборка K0t1x ещё не опубликована. Установка пока недоступна.</p>
+<div id="installer"></div>
+<details><summary>Как подготовить плату?</summary><p>Сверьте маркировку и ревизию платы со списком в описании релиза. Сохраните нужные данные и настройки перед записью. Подключите устройство USB-кабелем с передачей данных и закройте монитор порта.</p></details>
+<details><summary>Как установить сборку после выхода?</summary><p>Откройте сайт по HTTPS в настольном Chrome или Edge. Нажмите «Подключить ESP32», выберите порт платы и подтвердите установку. Не отключайте кабель до завершения записи.</p></details>
+<details><summary>Почему плата не видна в списке портов?</summary><p>Проверьте кабель и другой USB-порт. Убедитесь, что система распознала USB-UART адаптер платы и порт свободен.</p></details></address>
+<footer>K0t1x Firmware <a id="repo" hidden>GitHub ↗</a><a href="#">Наверх ↑</a></footer>
+<script>
+const apps=[
+['AI Assistant','M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2','Выбор модели и провайдера, история диалога и ввод на русском и английском.'],
+['Chat','M3 4H21V17H10L4 21V17H3ZM7 9H17M7 13H13','Переписка между устройствами в одной сети Wi-Fi через отдельный сервер.'],
+['Calculator','M4 2H20V22H4ZM8 7H16M8 12H10M14 12H16M8 17H10M14 17H16','Степени, корни, логарифмы и тригонометрия без подключения к сети.'],
+['Settings','M3 7H9M13 7H21M9 4H13V10H9ZM3 17H14M18 17H21M14 14H18V20H14Z','Настройка Wi-Fi, яркости, языка и параметров AI и чата.']]
+for(const [name,path,description] of apps){
+ const button=document.createElement('button')
+ button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+name
+ button.onclick=()=>{
+ document.querySelectorAll('.screen button').forEach(el=>el.setAttribute('aria-pressed',el===button))
+ document.querySelector('#info').textContent=description}
+ document.querySelector('.screen').append(button)
+}
+if(location.hostname.endsWith('.github.io') && location.pathname.split('/')[1]){
+ const link=document.querySelector('#repo')
+ link.href='https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]
+ link.hidden=false
+}
+async function loadRelease(){
+ const msg=document.querySelector('#status')
+ try{
+ const response=await fetch('manifest.json',{cache:'no-store'})
+ if(!response.ok)throw Error()
+ const release=await response.json()
+ if(!release.version)return
+ const part=release.builds.find(x=>x.chipFamily==='ESP32').parts[0]
+ if(part.offset!==0 || !(await fetch(part.path,{method:'HEAD'})).ok)throw Error()
+ msg.textContent='K0t1x '+release.version+' · '+release.revision
+ if(!navigator.serial || !isSecureContext){msg.textContent+=' · Откройте сайт по HTTPS в настольном Chrome или Edge.';return}
+ await import('https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module')
+ document.querySelector('#installer').innerHTML='<esp-web-install-button manifest="manifest.json"><button slot="activate">Подключить ESP32</button></esp-web-install-button>'
+ }catch{msg.textContent='Не удалось проверить сборку. Обновите страницу позже.'}
+}
+if(location.protocol!=='file:')loadRelease()
+</script></html>
